@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravity.Switch - 重力切り替えパズルアクション</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- バックグラウンドミュージック -->
+    <audio id="bgm" loop>
+        <source src="重力の遺言.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="game-container">
+        <div id="ui-overlay">
+            <div id="title-screen" class="screen active">
+                <h1>Gravity.Switch</h1>
+                <p>重力を操り、宇宙船からの脱出を目指せ！</p>
+                <button id="start-button">スタート</button>
+                <div class="controls-info">
+                    <h3>操作方法</h3>
+                    <p>WASD / 十字キー: 重力切り替え</p>
+                    <p>スペース: ジャンプ</p>
+                    <p>矢印キー左右: 移動</p>
+                </div>
+            </div>
+            
+            <div id="game-screen" class="screen">
+                <div id="hud">
+                    <div id="stage-info">ステージ: <span id="current-stage">1</span></div>
+                    <div id="gravity-indicator">
+                        重力: <span id="current-gravity">下</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="game-over-screen" class="screen">
+                <h2>ミス！</h2>
+                <p>リスタートします...</p>
+            </div>
+            
+            <div id="clear-screen" class="screen">
+                <h2>ステージクリア！</h2>
+                <button id="next-stage-button">次のステージへ</button>
+            </div>
+            
+            <div id="complete-screen" class="screen">
+                <h1>全ステージクリア！</h1>
+                <p>おめでとうございます！</p>
+                <button id="restart-button">最初から</button>
+            </div>
+        </div>
+        
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- ゲームスクリプト -->
+    <script src="constants.js"></script>
+    <script src="gravity.js"></script>
+    <script src="player.js"></script>
+    <script src="gimmicks.js"></script>
+    <script src="enemies.js"></script>
+    <script src="stages.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
